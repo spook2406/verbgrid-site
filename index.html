@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerbGrid by CMMMO — Bilingual AI Solutions Marketplace</title>
+<meta name="description" content="VerbGrid by CMMMO is a bilingual AI solutions marketplace to discover, compare, and commission practical AI bots, agents, skills, and workflows.">
+<link rel="canonical" href="https://verbgrid.com/">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<meta property="og:title" content="VerbGrid by CMMMO — Bilingual AI Solutions Marketplace">
+<meta property="og:description" content="Discover, compare, and commission practical AI bots, agents, skills, and workflows in English and Chinese.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://verbgrid.com/">
+<style>
+@font-face{font-family:"Space Grotesk";src:url("./assets/space-grotesk.woff") format("woff");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("./assets/instrument-sans.woff") format("woff");font-weight:400 700;font-display:swap}
+:root{
+ --bg:#090f18;--surface:#101925;--surface2:#172333;--text:#edf3fa;--muted:#b0bdcc;--line:#29394c;--control:#718398;
+ --accent:#8bd8e8;--accent-ink:#07151b;--selected:#132e38;--error:#ffaaa0;--focus:#b5edf7;--shadow:0 16px 48px rgba(0,0,0,.38);
+ color-scheme:dark;
+}
+:root[data-theme="light"]{
+ --bg:#f5f7f8;--surface:#fff;--surface2:#edf1f4;--text:#111d2b;--muted:#435466;--line:#d4dde4;--control:#718191;
+ --accent:#075e75;--accent-ink:#fff;--selected:#e5f3f5;--error:#b42318;--focus:#075e75;--shadow:0 16px 40px rgba(17,38,54,.14);
+ color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 "Instrument Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+html[lang="zh-CN"]{font-family:"Instrument Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.brand{font-family:"Space Grotesk","Instrument Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;text-wrap:balance}
+h1{font-size:clamp(44px,5.5vw,78px);line-height:1.01;letter-spacing:-.035em;font-weight:600}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.12;letter-spacing:-.025em;font-weight:550}
+h3{font-size:22px;line-height:1.25;letter-spacing:-.015em;font-weight:550}
+a{color:inherit;text-underline-offset:4px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1200px,100% - 64px);margin-inline:auto}
+.skip{position:absolute;left:16px;top:-80px;background:var(--surface);padding:12px;z-index:100}.skip:focus{top:12px}
+header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:23px;font-weight:650;letter-spacing:-.025em}
+.brand img{width:34px;height:34px}
+.brand small{font:400 13px/1 "Instrument Sans",sans-serif;color:var(--muted);letter-spacing:0;border-left:1px solid var(--line);padding-left:10px;margin-left:3px}
+.links{display:flex;gap:28px;align-items:center;margin-right:auto;margin-left:28px}
+.links a{text-decoration:none;font-size:15px;color:var(--muted)}
+.controls{display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--control);border-radius:999px;padding:3px;gap:2px;background:var(--surface)}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:34px;padding:4px 13px;color:var(--muted);font-size:14px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.iconbtn{width:42px;height:42px;display:inline-grid;place-items:center;border:1px solid var(--control);background:var(--surface);border-radius:50%}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center;padding:76px 0 80px}
+.status{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-bottom:24px}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.lead{font-size:19px;line-height:1.6;color:var(--muted);max-width:610px;margin-top:26px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 20px;border:1px solid var(--control);border-radius:8px;background:transparent;text-decoration:none;font-size:15px;font-weight:600;line-height:1.3;transition:background-color .15s,border-color .15s,transform .15s}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.hero-note{margin-top:20px;color:var(--muted);font-size:14px}
+.flow{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+.flow-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.flow-top h2{font-size:18px;letter-spacing:0;line-height:1.3}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border:1px solid var(--line);border-radius:999px;font-size:12px;line-height:1.5;color:var(--muted);white-space:nowrap}
+.scenario{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;background:var(--surface2);border-radius:10px}
+.scenario button{border:1px solid transparent;background:transparent;border-radius:7px;min-height:42px;padding:6px;color:var(--muted);font-size:14px}
+.scenario button[aria-pressed="true"]{background:var(--surface);border-color:var(--control);color:var(--text)}
+.flow-task{padding:28px 0 20px}
+.flow-task h3{font-size:28px;line-height:1.18}
+.flow-list{list-style:none;padding:0;margin:8px 0 0;position:relative}
+.flow-list li{display:grid;grid-template-columns:38px 1fr;gap:14px;position:relative;padding:12px 0}
+.flow-list li:not(:last-child):after{content:"";position:absolute;left:18px;top:51px;bottom:-11px;width:1px;background:var(--control)}
+.node{width:38px;height:38px;border:1px solid var(--control);border-radius:10px;display:grid;place-items:center;color:var(--accent);background:var(--surface)}
+.flow-list strong{display:block;font-size:16px;font-weight:600}
+.flow-list p{color:var(--muted);font-size:15px;margin-top:2px}
+.flow-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:16px;padding-top:18px;font-size:14px;color:var(--muted)}
+.linkbtn{color:var(--accent);background:none;border:0;padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+section{scroll-margin-top:100px}
+.band{border-top:1px solid var(--line)}
+.section{padding:72px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:28px}
+.section-head>div{max-width:750px}
+.section-head p{color:var(--muted);margin-top:12px;max-width:68ch}
+.notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--selected);border:1px solid var(--line);border-radius:10px;margin-bottom:24px;font-size:15px;color:var(--text)}
+.notice svg{color:var(--accent);margin-top:2px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.market{display:flex;align-items:center;gap:12px}
+.market-label{font-size:14px;color:var(--muted)}
+.searchrow{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;flex:1;min-width:min(100%,460px)}
+label{font-size:14px;font-weight:550}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+input,select,textarea{width:100%;border:1px solid var(--control);background:var(--surface);border-radius:8px;padding:11px 13px;min-height:46px;font-size:16px}
+textarea{min-height:132px;resize:vertical}
+::placeholder{color:var(--muted);opacity:1}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{min-height:40px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 16px;color:var(--muted);font-size:14px}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--selected);color:var(--text);font-weight:600}
+.countline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:14px;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;min-width:0}
+.card.is-selected{border-color:var(--accent)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:24px}
+.kind{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.kind-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:var(--surface2);color:var(--accent)}
+.card-desc{color:var(--muted);margin:12px 0 20px;font-size:16px}
+.specs{margin:auto 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+.specs div{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;font-size:14px}
+dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+.card-bottom{display:flex;gap:8px;margin-top:20px}
+.card-bottom .btn{flex:1;padding:8px 10px;min-height:44px;font-size:14px}
+.card-bottom .selected{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:disabled{cursor:not-allowed;opacity:.5;transform:none}
+.empty{grid-column:1/-1;padding:48px 24px;text-align:center;border:1px dashed var(--control);border-radius:14px}
+.empty p{color:var(--muted);margin:8px 0 20px}
+.how{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.how p{color:var(--muted)}
+.how>div>p{margin-top:16px;max-width:42ch}
+.steps{list-style:none;counter-reset:step;padding:0;margin:0}
+.steps li{counter-increment:step;display:grid;grid-template-columns:36px 1fr;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.steps li:first-child{padding-top:0}.steps li:last-child{padding-bottom:0;border:0}
+.steps li:before{content:counter(step);display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--control);border-radius:50%;font-family:"Space Grotesk",sans-serif;font-size:14px;font-variant-numeric:tabular-nums}
+.steps h3{margin-bottom:8px}
+.access{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:48px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.access-copy>p{color:var(--muted);margin-top:16px}
+.access-copy .mail{display:inline-block;color:var(--accent);margin-top:24px;font-weight:600;overflow-wrap:anywhere}
+.availability{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.availability ul{padding-left:20px;margin:0;color:var(--muted);display:grid;gap:8px;font-size:15px}
+form{display:grid;gap:18px;align-content:start}
+.field{display:grid;gap:8px}
+.error{color:var(--error);font-size:14px}
+.hint{font-size:14px;color:var(--muted)}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);margin-top:0;padding:32px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.foot strong{color:var(--text);font-weight:600}
+.foot a{overflow-wrap:anywhere}
+.foot-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.tray{position:fixed;z-index:40;left:50%;bottom:20px;transform:translateX(-50%);width:min(1000px,calc(100% - 32px));background:var(--surface);border:1px solid var(--control);border-radius:14px;box-shadow:var(--shadow);padding:12px 16px;display:flex;align-items:center;gap:12px}
+.tray-count{font-weight:600;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;min-width:0}
+.slot{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:4px;background:var(--surface2);border-radius:8px;padding:4px 4px 4px 12px;font-size:14px;min-height:42px}
+.slot span{overflow-wrap:anywhere}
+.slot button{border:0;background:none;width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:6px;color:var(--muted)}
+body.comparing{padding-bottom:110px}
+.toast{position:fixed;z-index:60;bottom:120px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:12px 18px;border-radius:8px;max-width:calc(100% - 32px);font-size:15px;box-shadow:var(--shadow)}
+dialog{width:min(820px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:28px;border:1px solid var(--control);border-radius:16px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(3,9,16,.72)}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.dialog-head h2{font-size:28px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+thead th{font-family:"Space Grotesk","PingFang SC",sans-serif;font-size:19px;line-height:1.3}
+tbody th{font-weight:500;color:var(--muted)}
+table col:first-child{width:22%}
+dialog .notice{margin-top:20px;margin-bottom:0}
+@media(hover:hover) and (pointer:fine){
+ .btn:not(:disabled):hover{border-color:var(--accent);background:var(--selected)}
+ .btn.primary:not(:disabled):hover,.card-bottom .selected:hover{background:var(--accent);filter:brightness(1.12)}
+ .links a:hover{color:var(--text)}
+ .chip:hover{border-color:var(--control);color:var(--text)}
+ .slot button:hover{background:var(--line)}
+}
+@media(max-width:1000px){
+ .links{display:none}
+ .hero{grid-template-columns:1fr 1fr;gap:32px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .how,.access{gap:32px}
+ .toolbar{display:grid}
+}
+@media(max-width:700px){
+ html,section{scroll-padding-top:130px;scroll-margin-top:130px}
+ .wrap{width:calc(100% - 32px)}
+ .nav{min-height:0;padding:12px 0;flex-wrap:wrap;gap:10px}
+ .brand{font-size:21px}.brand img{width:30px;height:30px}
+ .brand small{display:none}
+ .links{display:flex;order:3;width:100%;margin:0;gap:24px;border-top:1px solid var(--line);padding-top:6px}
+ .links a{display:flex;align-items:center;min-height:36px;font-size:14px}
+ .seg button{min-height:40px;min-width:40px;padding:4px 10px}
+ .iconbtn{width:44px;height:44px}
+ .hero{grid-template-columns:1fr;padding:40px 0 48px;gap:36px}
+ h1{font-size:46px;line-height:1.06}
+ .lead{font-size:17px;margin-top:20px}
+ .flow{padding:18px}
+ .flow-task h3{font-size:24px}
+ .flow-bottom{align-items:flex-start;flex-direction:column;gap:2px}
+ .section{padding:48px 0}
+ .section-head{display:block}
+ .searchrow{grid-template-columns:1fr;gap:10px}
+ .cards{grid-template-columns:1fr}
+ .card{padding:20px}
+ .card-top{margin-bottom:16px}
+ .chip{min-height:44px}
+ .how{grid-template-columns:1fr;gap:32px}
+ .access{grid-template-columns:1fr;padding:24px 20px;gap:32px}
+ .foot{align-items:flex-start;flex-direction:column}
+ .tray{bottom:10px;flex-wrap:wrap;padding:10px;gap:8px}
+ .tray-count{order:0;flex:1}
+ .slots{order:3;width:100%;flex-basis:100%}
+ .slot{font-size:13px;padding-left:8px}
+ body.comparing{padding-bottom:170px}
+ .toast{bottom:180px;width:max-content}
+ dialog{padding:16px}
+ .dialog-head h2{font-size:23px}
+ table col:first-child{width:27%}
+ th,td{padding:10px 5px;font-size:14px}
+ thead th{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}button:active{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header><div class="wrap nav">
+<a class="brand" href="#top"><img src="./favicon.svg" alt="" width="34" height="34">VerbGrid <small>by CMMMO</small></a>
+<nav class="links" aria-label="Main navigation" data-ta="navigation">
+<a href="#catalog" data-t="navCatalog">Demo catalog</a>
+<a href="#how" data-t="navHow">How it works</a>
+<a href="#early-access" data-t="navAccess">Early access</a>
+</nav>
+<div class="controls">
+<div class="seg" role="group" aria-label="Language" data-ta="language">
+<button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+<button type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">中文</button>
+</div>
+<button class="iconbtn" id="theme" type="button" aria-label="Switch to light theme"></button>
+</div>
+</div></header>
+<main id="main">
+<div class="wrap hero" id="top">
+<div>
+<p class="status" data-t="heroStatus">VerbGrid by CMMMO — Early access preview</p>
+<h1 data-t="heroTitle">Find the right AI for the work you do.</h1>
+<p class="lead" data-t="heroLead">VerbGrid is a bilingual AI solutions marketplace from CMMMO. Discover, compare, and commission practical AI bots, agents, skills, and workflows—in English or Chinese.</p>
+<div class="actions">
+<a class="btn primary" href="#catalog" data-t="explore">Explore the demo catalog</a>
+<a class="btn" href="#early-access" data-t="request">Request early access</a>
+</div>
+<p class="hero-note" data-t="heroNote">Built for individuals and small teams turning everyday tasks into repeatable AI workflows.</p>
+</div>
+<aside class="flow" aria-labelledby="flow-title">
+<div class="flow-top"><h2 id="flow-title" data-t="flowTitle">From task to deliverable</h2><span class="badge" data-t="example">Illustrative example</span></div>
+<div class="scenario" role="group" aria-label="Choose an example task" data-ta="chooseScenario">
+<button type="button" data-scenario="0" aria-pressed="true" data-t="sc0">Reporting</button>
+<button type="button" data-scenario="1" aria-pressed="false" data-t="sc1">Content</button>
+<button type="button" data-scenario="2" aria-pressed="false" data-t="sc2">Support</button>
+</div>
+<div aria-live="polite">
+<div class="flow-task"><h3 id="flow-name"></h3></div>
+<ul class="flow-list" id="flow-list"></ul>
+</div>
+<div class="flow-bottom"><span data-t="flowNote">Start with the outcome you need.</span><button type="button" class="linkbtn" id="flow-action" data-t="flowAction">See related solutions</button></div>
+</aside>
+</div>
+
+<div class="band"><section class="wrap section" id="catalog" aria-labelledby="catalog-title">
+<div class="section-head"><div>
+<h2 id="catalog-title" data-t="catalogTitle">Early Preview / Demo Catalog</h2>
+<p data-t="catalogLead">Browse by market and solution type. Select two entries to compare what goes in, what comes out, and where each solution runs.</p>
+</div></div>
+<div class="notice"><span data-icon="info"></span><p data-t="notice">Every catalog entry is a demonstration concept, not a live product listing. Purchases and hosted AI execution are not available in this preview.</p></div>
+<div class="toolbar">
+<div class="market"><span class="market-label" id="market-label" data-t="market">Market</span>
+<div class="seg" role="group" aria-labelledby="market-label">
+<button type="button" data-market="intl" aria-pressed="true" data-t="intl">International</button>
+<button type="button" data-market="cn" aria-pressed="false" data-t="cn">CN · Mainland China</button>
+</div></div>
+<div class="searchrow">
+<div><label class="sr" for="search" data-t="search">Search demo catalog</label><input id="search" type="search" autocomplete="off"></div>
+<div><label class="sr" for="task" data-t="task">Task</label><select id="task"></select></div>
+</div>
+</div>
+<div class="filters" id="filters" role="group" aria-label="Solution type" data-ta="type"></div>
+<div class="countline"><span id="count" role="status"></span><button type="button" class="linkbtn" id="reset" data-t="reset" hidden>Reset filters</button></div>
+<div class="cards" id="cards"></div>
+</section></div>
+
+<div class="band"><section class="wrap section how" id="how" aria-labelledby="how-title">
+<div><h2 id="how-title" data-t="howTitle">Choose with the practical details in view.</h2>
+<p data-t="howLead">An AI tool is only useful if it fits your data, your tools, and your team. VerbGrid is designed to make those requirements clear before you commit.</p></div>
+<ol class="steps">
+<li><div><h3 data-t="step1">Describe the task</h3><p data-t="step1d">Start with a concrete job, such as building a weekly report, preparing video clips, or routing customer inquiries.</p></div></li>
+<li><div><h3 data-t="step2">Check and compare solutions</h3><p data-t="step2d">Review inputs, outputs, and deployment requirements side by side. The planned marketplace will also cover costs, licensing, and evidence of performance.</p></div></li>
+<li><div><h3 data-t="step3">Use an existing solution or commission one</h3><p data-t="step3d">We plan to bring together ready-made solutions, free open-source resources, and developers who can adapt or build a solution for you.</p></div></li>
+</ol>
+</section></div>
+
+<div class="wrap section" style="padding-top:0;border:0"><div class="access" id="early-access">
+<div class="access-copy">
+<h2 data-t="accessTitle">What would you like to automate?</h2>
+<p data-t="accessLead">Tell us about a recurring task or a solution you're building. We're inviting early users and AI developers to help shape VerbGrid.</p>
+<a class="mail" href="mailto:founder@verbgrid.com">founder@verbgrid.com</a>
+<div class="availability"><ul>
+<li data-t="avail1">Early access preview: explore the demo catalog and draft a project brief.</li>
+<li data-t="avail2">Accounts, checkout, and online request submission are not open yet.</li>
+<li data-t="avail3">Builders are welcome to contact us about future listings.</li>
+</ul></div>
+</div>
+<form id="brief" novalidate>
+<div class="field"><label for="interest" data-t="interest">I'm interested in</label><select id="interest"></select></div>
+<div class="field"><label for="task-input" data-t="taskInput">Your task or proposal</label><textarea id="task-input" maxlength="1500" aria-describedby="task-hint task-error"></textarea><p class="hint" id="task-hint" data-t="taskHint">Write at least 10 characters. Please leave out passwords and confidential customer data.</p><p class="error" id="task-error" role="alert" hidden></p></div>
+<div class="form-actions"><button class="btn primary" type="submit" data-t="prepare">Prepare email draft</button><button class="btn" type="button" id="copy" data-t="copy">Copy draft</button></div>
+<p class="hint" data-t="formNote">This page doesn't send or store your message. Preparing an email opens your email app so you can review and send it.</p>
+<p class="hint" id="form-status" role="status"></p>
+</form>
+</div></div>
+</main>
+<footer><div class="wrap foot">
+<strong>VerbGrid · Built by CMMMO</strong>
+<div class="foot-links"><a href="mailto:founder@verbgrid.com">founder@verbgrid.com</a><span data-t="footerStatus">Early Access / Preview</span><span>© 2026 CMMMO</span></div>
+</div></footer>
+<aside class="tray" id="tray" aria-label="Comparison tray" data-ta="tray" hidden>
+<span class="tray-count" id="tray-count" role="status"></span>
+<div class="slots" id="slots"></div>
+<button class="btn primary" id="compare" type="button">Compare</button>
+<button class="btn" id="clear" type="button" data-t="clear">Clear</button>
+</aside>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<noscript><p class="wrap">Enable JavaScript to use the interactive demo catalog. Contact founder@verbgrid.com for early access.</p></noscript>
+<script>
+const T = {
+skip:["Skip to content","跳到主要内容"],
+navigation:["Main navigation","主导航"],
+navCatalog:["Demo catalog","演示目录"],
+navHow:["How it works","使用方式"],
+navAccess:["Early access","抢先体验"],
+language:["Language","语言"],
+heroStatus:["VerbGrid by CMMMO — Early access preview","VerbGrid — CMMMO 早期体验预览"],
+heroTitle:["Find the right AI for the work you do.","找到适合你工作的 AI。"],
+heroLead:["VerbGrid is a bilingual AI solutions marketplace from CMMMO. Discover, compare, and commission practical AI bots, agents, skills, and workflows—in English or Chinese.","VerbGrid 是 CMMMO 酷默打造的中英双语 AI 解决方案市场。在这里发现、比较和定制实用的 AI 机器人、智能体、技能与工作流。"],
+explore:["Explore the demo catalog","浏览演示目录"],
+request:["Request early access","申请抢先体验"],
+heroNote:["Built for individuals and small teams turning everyday tasks into repeatable AI workflows.","面向个人与小团队，帮助他们把日常任务变成可重复执行的 AI 工作流。"],
+flowTitle:["From task to deliverable","从任务到交付物"],
+example:["Illustrative example","示例说明"],
+chooseScenario:["Choose an example task","选择示例任务"],
+sc0:["Reporting","报表"],sc1:["Content","内容"],sc2:["Support","客服"],
+flowNote:["Start with the outcome you need.","从你需要的结果出发。"],
+flowAction:["See related solutions","查看相关方案"],
+catalogTitle:["Early Preview / Demo Catalog","早期预览 / 演示目录"],
+catalogLead:["Browse by market and solution type. Select two entries to compare what goes in, what comes out, and where each solution runs.","按市场和方案类型浏览。选择两个条目，对比输入、输出及运行环境。"],
+notice:["Every catalog entry is a demonstration concept, not a live product listing. Purchases and hosted AI execution are not available in this preview.","目录中的所有条目均为演示概念，并非正式上架商品。当前预览版暂不支持购买或在线运行 AI。"],
+market:["Market","市场"],intl:["International","国际市场"],cn:["CN · Mainland China","中国大陆"],
+search:["Search demo catalog","搜索演示目录"],task:["Task","任务"],
+searchPh:["Search by task or solution","搜索任务或解决方案"],
+type:["Solution type","方案类型"],reset:["Reset filters","重置筛选"],
+howTitle:["Choose with the practical details in view.","看清实际条件，再做选择。"],
+howLead:["An AI tool is only useful if it fits your data, your tools, and your team. VerbGrid is designed to make those requirements clear before you commit.","AI 工具只有适配你的数据、现有工具和团队，才能发挥作用。VerbGrid 希望在你做决定之前，把这些条件说明白。"],
+step1:["Describe the task","描述任务"],
+step1d:["Start with a concrete job, such as building a weekly report, preparing video clips, or routing customer inquiries.","从一个具体任务开始，例如制作周报、剪辑视频片段，或分流客户咨询。"],
+step2:["Check and compare solutions","核对并比较方案"],
+step2d:["Review inputs, outputs, and deployment requirements side by side. The planned marketplace will also cover costs, licensing, and evidence of performance.","并排查看输入、输出和部署要求。规划中的市场还会提供费用、许可和实际效果依据。"],
+step3:["Use an existing solution or commission one","使用现成方案，或委托定制"],
+step3d:["We plan to bring together ready-made solutions, free open-source resources, and developers who can adapt or build a solution for you.","我们计划汇集现成方案、免费开源资源，以及能够改造或开发定制方案的开发者。"],
+accessTitle:["What would you like to automate?","你想自动化哪些工作？"],
+accessLead:["Tell us about a recurring task or a solution you're building. We're inviting early users and AI developers to help shape VerbGrid.","告诉我们你经常处理的任务，或正在开发的解决方案。我们邀请早期用户和 AI 开发者参与 VerbGrid 的早期建设。"],
+avail1:["Early access preview: explore the demo catalog and draft a project brief.","早期体验：可以浏览演示目录，并起草项目需求。"],
+avail2:["Accounts, checkout, and online request submission are not open yet.","账户、交易和在线提交需求功能尚未开放。"],
+avail3:["Builders are welcome to contact us about future listings.","欢迎开发者联系我们，沟通未来上架方案。"],
+interest:["I'm interested in","我想了解"],
+taskInput:["Your task or proposal","你的任务或提案"],
+taskPh:["For example: combine weekly sales spreadsheets into one report and flag unusual rows.","例如：把每周的销售表格合并成一份报告，并标出异常数据。"],
+taskHint:["Write at least 10 characters. Please leave out passwords and confidential customer data.","请至少填写 10 个字符。请勿填写密码或客户机密信息。"],
+taskError:["Enter at least 10 characters describing your task or proposal.","请输入至少 10 个字符，描述你的任务或提案。"],
+prepare:["Prepare email draft","生成邮件草稿"],copy:["Copy draft","复制草稿"],
+formNote:["This page doesn't send or store your message. Preparing an email opens your email app so you can review and send it.","本页面不会发送或保存你的内容。生成邮件会打开你的邮件应用，你可以检查后再发送。"],
+prepared:["Your email app should now be open. Review the draft and send it from there. If nothing opened, copy the draft and email founder@verbgrid.com.","邮件应用应该已打开，请检查草稿后发送。如果没有打开，请复制草稿并发送至 founder@verbgrid.com。"],
+copied:["Draft copied. You can paste it into an email to founder@verbgrid.com.","草稿已复制，可以粘贴到发送给 founder@verbgrid.com 的邮件中。"],
+copyFail:["Could not copy automatically. Your draft is still in the form; please copy it manually.","无法自动复制。草稿仍保留在表单中，请手动复制。"],
+footerStatus:["Early Access / Preview","Early Access / Preview"],
+tray:["Comparison tray","对比栏"],clear:["Clear","清空"],
+all:["All","全部"],bot:["Bot","机器人"],agent:["Agent","智能体"],skill:["Skill","技能"],workflow:["Workflow","工作流"],
+rpt:["Reporting","报表"],clip:["Content","内容制作"],rec:["Reconciliation","对账"],crm:["Customer support","客户服务"],
+allTasks:["All tasks","所有任务"],
+demo:["Demo","演示"],input:["Input","输入"],output:["Output","输出"],runtime:["Runs on","运行环境"],
+price:["Pricing","价格"],priceVal:["Not yet announced","尚未公布"],
+add:["Add to compare","加入对比"],added:["Added to compare","已加入对比"],details:["View details","查看详情"],
+limit:["You can compare two solutions at a time. Remove one to add another.","每次最多对比两个方案，请先移除一个。"],
+compare:["Compare","开始对比"],close:["Close","关闭"],remove:["Remove","移除"],
+emptySlot:["Select another solution","再选择一个方案"],
+none:["No matching solutions","没有符合条件的方案"],
+noneDesc:["Try another search or reset the filters.","请尝试其他关键词，或重置筛选条件。"],
+compareTitle:["Compare demo solutions","对比演示方案"],
+light:["Switch to light theme","切换到浅色主题"],dark:["Switch to dark theme","切换到深色主题"],
+i1:["Trying VerbGrid as an early user","作为早期用户体验 VerbGrid"],
+i2:["Commissioning a custom AI solution","定制 AI 解决方案"],
+i3:["Listing my AI solutions","上架我的 AI 解决方案"],
+detail:["Details","详情"],
+marketSwitch:["Market changed. The comparison was cleared because each market has its own catalog.","已切换市场。不同市场使用独立目录，原有对比已清空。"]
+};
+
+const items = [
+{id:"i1",m:"intl",k:"workflow",c:"clip",title:["Podcast Clipping Workflow","播客切片工作流"],desc:["Find candidate highlights in long recordings and prepare short clips with draft captions.","从长录音中寻找候选精彩片段，生成带字幕草稿的短片。"],input:["Audio recording","音频录音"],output:["Clip timestamps and captions","片段时间点和字幕"],run:["Local or cloud","本地或云端"]},
+{id:"i2",m:"intl",k:"agent",c:"crm",title:["Customer Support Assistant","客户支持助手"],desc:["Draft answers from an approved help center and route unresolved questions to a person.","根据已审核的帮助文档起草回复，并将未解决的问题转交人工。"],input:["Help articles and customer messages","帮助文档和客户消息"],output:["Reply draft or human handoff","回复草稿或人工转接"],run:["Self-hosted server","自行托管的服务器"]},
+{id:"i3",m:"intl",k:"workflow",c:"rec",title:["Payout Reconciliation","多币种到账核对"],desc:["Match orders, refunds, and processing fees against payouts, grouped by currency.","按币种核对订单、退款、手续费与实际到账。"],input:["Order and payout CSV files","订单和结算 CSV 文件"],output:["List of unmatched transactions","未匹配交易清单"],run:["Local computer","本地电脑"]},
+{id:"i4",m:"intl",k:"skill",c:"clip",title:["Subtitle Editing Skill","字幕编辑技能"],desc:["Fix subtitle breaks and timing while keeping every caption editable.","修正字幕断句和时间轴，所有字幕仍可编辑。"],input:["SRT subtitle file","SRT 字幕文件"],output:["Corrected subtitle file","校正后的字幕文件"],run:["Desktop","桌面电脑"]},
+{id:"i5",m:"intl",k:"bot",c:"crm",title:["Lead Routing Bot","线索分流机器人"],desc:["Categorize incoming inquiries and suggest an owner without changing your CRM.","对收到的咨询分类并建议负责人，不会改动你的 CRM。"],input:["Contact form inquiries","联系表单咨询"],output:["Routing suggestions","分流建议"],run:["Self-hosted server","自行托管的服务器"]},
+{id:"i6",m:"intl",k:"agent",c:"rpt",title:["Weekly Metrics Reporter","每周指标报告"],desc:["Turn several exported reports into a consistent weekly summary for review.","把多份导出报表整理成格式统一的周报，供团队审阅。"],input:["Spreadsheet exports","导出的电子表格"],output:["Weekly report draft","周报草稿"],run:["Local or cloud","本地或云端"]},
+
+{id:"c1",m:"cn",k:"workflow",c:"rpt",title:["Multi-Sheet Weekly Report","多表合并周报"],desc:["Combine up to five spreadsheets into a fixed-format weekly report and flag exceptions.","合并最多五张表格，生成固定格式的周报并标出异常。"],input:["Excel or CSV files","Excel 或 CSV 文件"],output:["Weekly Excel report","Excel 周报"],run:["Local or private network","本地或内网"]},
+{id:"c2",m:"cn",k:"bot",c:"rec",title:["Multi-Store Payment Checker","多门店到账核对"],desc:["Compare store settlements, refunds, and fees to identify payment differences.","对比各门店结算、退款和手续费，找出到账差异。"],input:["Store settlement exports","门店结算导出文件"],output:["Payment difference report","到账差异报告"],run:["Self-hosted server","自行托管的服务器"]},
+{id:"c3",m:"cn",k:"skill",c:"rpt",title:["WPS Spreadsheet Validator","WPS 表格校验"],desc:["Check headers, dates, and currency columns before a report is generated.","在生成报表前检查表头、日期和币种列。"],input:["WPS or Excel spreadsheet","WPS 或 Excel 表格"],output:["Validation report","校验报告"],run:["Desktop WPS","桌面版 WPS"]},
+{id:"c4",m:"cn",k:"agent",c:"crm",title:["Chinese FAQ Support Agent","中文客服问答智能体"],desc:["Prepare Chinese answers from a company FAQ and hand off questions it cannot answer.","根据企业常见问题起草中文回复，无法回答时转交人工。"],input:["FAQ and customer questions","常见问题和客户咨询"],output:["Draft reply or escalation","回复草稿或人工转接"],run:["Private server","私有服务器"]},
+{id:"c5",m:"cn",k:"workflow",c:"clip",title:["Livestream Highlight Planner","直播精彩片段整理"],desc:["Suggest short-video moments from a livestream transcript for an editor to review.","从直播文字稿中推荐短视频片段，交给剪辑人员审核。"],input:["Livestream transcript","直播文字稿"],output:["Candidate clips and timestamps","候选片段和时间点"],run:["Local or cloud","本地或云端"]},
+{id:"c6",m:"cn",k:"agent",c:"crm",title:["Sales Lead Classifier","销售线索分类"],desc:["Group sales inquiries by your rules and propose follow-up priorities.","按照你的规则整理销售咨询，并建议跟进优先级。"],input:["Lead spreadsheet","客户线索表"],output:["Prioritized lead list","按优先级排列的线索表"],run:["Local computer","本地电脑"]}
+];
+
+const scenarios=[
+{c:"rpt",en:["Turn scattered spreadsheets into one weekly report.","Spreadsheet files from your team","Combine columns and flag missing values","A weekly report ready for your review"],zh:["把分散的表格整理成一份周报。","团队提供的电子表格","合并字段，并标记缺失数据","一份可供审核的周报"]},
+{c:"clip",en:["Find the best moments in a long recording.","A recording or transcript","Identify highlights and draft captions","A shortlist of clips for your editor"],zh:["从长录音中找出精彩片段。","录音或文字稿","识别精彩片段并起草字幕","供剪辑人员处理的候选片段"]},
+{c:"crm",en:["Give customers a useful first response.","Customer questions and help articles","Prepare an answer from approved content","A reply draft, or a handoff to your team"],zh:["为客户提供有帮助的首次回复。","客户问题和帮助文档","根据已审核的内容准备答案","回复草稿，或转交团队处理"]}
+];
+
+const icons={
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
+workflow:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h7a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h7"/>',
+bot:'<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/>',
+agent:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
+skill:'<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>',
+x:'<path d="m6 6 12 12M18 6 6 18"/>',
+input:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
+output:'<path d="m5 12 4 4L19 6"/>'
+};
+const $=s=>document.querySelector(s);
+const state={lang:"en",theme:"dark",market:"intl",kind:"all",task:"all",q:"",scenario:0,selected:[]};
+const t=k=>T[k][state.lang==="en"?0:1];
+const tr=a=>a[state.lang==="en"?0:1];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[n]+'</svg>';
+let timer;
+function toast(msg){const el=$("#toast");el.textContent=msg;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,4000);}
+function options(el,pairs){const old=el.value;el.innerHTML=pairs.map(([v,l])=>'<option value="'+esc(v)+'">'+esc(l)+'</option>').join("");if(pairs.some(p=>p[0]===old))el.value=old;}
+function filtered(){
+ const q=state.q.trim().toLowerCase();
+ return items.filter(i=>i.m===state.market&&(state.kind==="all"||i.k===state.kind)&&(state.task==="all"||i.c===state.task)&&(!q||[...i.title,...i.desc,...i.input,...i.output,t(i.k),t(i.c)].join(" ").toLowerCase().includes(q)));
+}
+function renderCatalog(){
+ const list=filtered();
+ $("#count").textContent=state.lang==="en"?list.length+(list.length===1?" demo solution":" demo solutions")+" — "+t(state.market):t(state.market)+"："+list.length+" 个演示方案";
+ $("#reset").hidden=!(state.q||state.kind!=="all"||state.task!=="all");
+ $("#cards").innerHTML=list.length?list.map(i=>{
+ const on=state.selected.includes(i.id);
+ return '<article class="card'+(on?' is-selected':'')+'" data-id="'+i.id+'"><div class="card-top"><span class="kind"><span class="kind-icon">'+icon(i.k)+'</span>'+esc(t(i.k))+'</span><span class="badge">'+esc(t("demo"))+'</span></div><h3>'+esc(tr(i.title))+'</h3><p class="card-desc">'+esc(tr(i.desc))+'</p><dl class="specs">'+["input","output","runtime"].map(k=>'<div><dt>'+esc(t(k))+'</dt><dd>'+esc(tr(i[k==="runtime"?"run":k]))+'</dd></div>').join("")+'</dl><div class="card-bottom"><button type="button" class="btn" data-detail="'+i.id+'">'+esc(t("details"))+'</button><button type="button" class="btn '+(on?"selected":"")+'" data-select="'+i.id+'" aria-pressed="'+on+'">'+esc(t(on?"added":"add"))+'</button></div></article>';
+ }).join(""):'<div class="empty"><h3>'+esc(t("none"))+'</h3><p>'+esc(t("noneDesc"))+'</p><button class="btn" type="button" id="empty-reset">'+esc(t("reset"))+'</button></div>';
+ $("#filters").innerHTML=["all","bot","agent","skill","workflow"].map(k=>'<button type="button" class="chip" data-kind="'+k+'" aria-pressed="'+(state.kind===k)+'">'+esc(t(k))+'</button>').join("");
+ renderTray();
+}
+function renderTray(){
+ const n=state.selected.length;
+ $("#tray").hidden=n===0;document.body.classList.toggle("comparing",n>0);
+ $("#tray-count").textContent=(state.lang==="en"?"Compare ":"对比 ")+n+"/2";
+ $("#slots").innerHTML=[0,1].map(idx=>{
+ const i=items.find(x=>x.id===state.selected[idx]);
+ return i?'<div class="slot"><span>'+esc(tr(i.title))+'</span><button type="button" data-remove="'+i.id+'" aria-label="'+esc(t("remove")+" "+tr(i.title))+'">'+icon("x")+'</button></div>':'<div class="slot"><span>'+esc(t("emptySlot"))+'</span></div>';
+ }).join("");
+ $("#compare").textContent=t("compare");$("#compare").disabled=n!==2;
+}
+function renderFlow(){
+ const s=scenarios[state.scenario],a=s[state.lang];
+ $("#flow-name").textContent=a[0];
+ $("#flow-list").innerHTML=["input","flow","output"].map((_,idx)=>'<li><span class="node">'+icon(["input","skill","output"][idx])+'</span><div><strong>'+esc(idx===1?(state.lang==="en"?"Processing":"处理"):t(idx===0?"input":"output"))+'</strong><p>'+esc(a[idx+1])+'</p></div></li>').join("");
+ document.querySelectorAll("[data-scenario]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.scenario)===state.scenario)));
+}
+function render(){
+ document.documentElement.lang=state.lang==="en"?"en":"zh-CN";
+ document.documentElement.dataset.theme=state.theme;
+ document.title=state.lang==="en"?"VerbGrid by CMMMO — Bilingual AI Solutions Marketplace":"VerbGrid — CMMMO 酷默的中英双语 AI 解决方案市场";
+ document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+ document.querySelectorAll("[data-ta]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.ta)));
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===state.lang)));
+ document.querySelectorAll("[data-market]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.market===state.market)));
+ const theme=state.theme==="dark"?t("light"):t("dark");
+ $("#theme").innerHTML=icon(state.theme==="dark"?"sun":"moon");
+ $("#theme").setAttribute("aria-label",theme);$("#theme").title=theme;
+ $("#search").placeholder=t("searchPh");$("#task-input").placeholder=t("taskPh");
+ document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=icon(el.dataset.icon));
+ options($("#task"),[["all",t("allTasks")],...["rpt","clip","rec","crm"].map(k=>[k,t(k)])]);
+ options($("#interest"),["i1","i2","i3"].map(k=>[k,t(k)]));
+ $("#task-error").textContent=t("taskError");
+ $("#form-status").textContent="";
+ $("#dialog").innerHTML="";$("#toast").hidden=true;$("#toast").textContent="";
+renderFlow();renderCatalog();
+}
+function preserve(selector,fn){fn();const el=document.querySelector(selector);if(el)el.focus({preventScroll:true});}
+function toggle(id){
+ const idx=state.selected.indexOf(id);
+ if(idx>=0)state.selected.splice(idx,1);
+ else if(state.selected.length===2){toast(t("limit"));return;}
+ else state.selected.push(id);
+ renderCatalog();
+}
+function reset(){state.q="";state.kind="all";state.task="all";$("#search").value="";$("#task").value="all";renderCatalog();}
+function openDialog(compare,id){
+ const d=$("#dialog");
+ let content;
+ if(compare){
+ const pair=state.selected.map(x=>items.find(i=>i.id===x));
+ content='<table><colgroup><col><col><col></colgroup><thead><tr><th scope="col"><span class="sr">'+esc(t("detail"))+'</span></th>'+pair.map(i=>'<th scope="col">'+esc(tr(i.title))+'</th>').join("")+'</tr></thead><tbody>'+
+ [["type",i=>t(i.k)],["task",i=>t(i.c)],["input",i=>tr(i.input)],["output",i=>tr(i.output)],["runtime",i=>tr(i.run)],["price",()=>t("priceVal")]].map(([k,f])=>'<tr><th scope="row">'+esc(t(k))+'</th>'+pair.map(i=>'<td>'+esc(f(i))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+ }else{
+ const i=items.find(x=>x.id===id);
+ content='<p>'+esc(tr(i.desc))+'</p><dl class="specs" style="margin-top:20px">'+[["type",t(i.k)],["market",t(i.m)],["input",tr(i.input)],["output",tr(i.output)],["runtime",tr(i.run)],["price",t("priceVal")]].map(([k,v])=>'<div><dt>'+esc(t(k))+'</dt><dd>'+esc(v)+'</dd></div>').join("")+'</dl>';
+ }
+ const title=compare?t("compareTitle"):tr(items.find(i=>i.id===id).title);
+ d.innerHTML='<div class="dialog-head"><h2 id="dialog-title">'+esc(title)+'</h2><button type="button" class="iconbtn" id="close-dialog" aria-label="'+esc(t("close"))+'">'+icon("x")+'</button></div>'+content+'<div class="notice"><span>'+icon("info")+'</span><p>'+esc(t("notice"))+'</p></div>';
+ d.showModal();
+ $("#close-dialog").addEventListener("click",()=>d.close());
+}
+$("#dialog").addEventListener("click",e=>{if(e.target===$("#dialog")){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.lang){state.lang=b.dataset.lang;render();}
+ if(b.dataset.market&&state.market!==b.dataset.market){const had=state.selected.length;state.market=b.dataset.market;state.selected=[];document.querySelectorAll("[data-market]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.market===state.market)));renderCatalog();if(had)toast(t("marketSwitch"));}
+ if(b.dataset.kind)preserve('[data-kind="'+b.dataset.kind+'"]',()=>{state.kind=b.dataset.kind;renderCatalog();});
+ if(b.dataset.select)preserve('[data-select="'+b.dataset.select+'"]',()=>toggle(b.dataset.select));
+ if(b.dataset.remove){toggle(b.dataset.remove);if(!state.selected.length)$("#search").focus({preventScroll:true});else $("#clear").focus({preventScroll:true});}
+ if(b.dataset.detail)openDialog(false,b.dataset.detail);
+ if(b.dataset.scenario){state.scenario=Number(b.dataset.scenario);renderFlow();}
+ if(b.id==="empty-reset"){reset();$("#search").focus();}
+});
+$("#theme").addEventListener("click",()=>{state.theme=state.theme==="dark"?"light":"dark";const msg=$("#toast").hidden;render();if(!msg)$("#toast").hidden=true;});
+$("#search").addEventListener("input",e=>{state.q=e.target.value;renderCatalog();});
+$("#task").addEventListener("change",e=>{state.task=e.target.value;renderCatalog();});
+$("#reset").addEventListener("click",()=>{reset();$("#search").focus();});
+$("#clear").addEventListener("click",()=>{state.selected=[];renderCatalog();$("#search").focus({preventScroll:true});});
+$("#compare").addEventListener("click",()=>{if(state.selected.length===2)openDialog(true);});
+$("#flow-action").addEventListener("click",()=>{state.q="";state.kind="all";state.task=scenarios[state.scenario].c;$("#search").value="";$("#task").value=state.task;renderCatalog();$("#catalog").scrollIntoView();});
+function valid(){
+ const el=$("#task-input"),ok=el.value.trim().length>=10;
+ $("#task-error").hidden=ok;el.setAttribute("aria-invalid",String(!ok));
+ if(!ok){el.focus();$("#form-status").textContent="";}
+ return ok;
+}
+function draft(){
+ return t("interest")+": "+t($("#interest").value)+"\n"+t("market")+": "+t(state.market)+"\n\n"+$("#task-input").value.trim();
+}
+$("#task-input").addEventListener("input",()=>{if($("#task-input").value.trim().length>=10){$("#task-error").hidden=true;$("#task-input").setAttribute("aria-invalid","false");}$("#form-status").textContent="";});
+$("#brief").addEventListener("submit",e=>{
+ e.preventDefault();if(!valid())return;
+ const subject=state.lang==="en"?"VerbGrid early access":"VerbGrid 抢先体验";
+ window.location.href="mailto:founder@verbgrid.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(draft());
+ $("#form-status").textContent=t("prepared");
+});
+$("#copy").addEventListener("click",async()=>{
+ if(!valid())return;
+ try{await navigator.clipboard.writeText(draft());$("#form-status").textContent=t("copied");}
+ catch{$("#form-status").textContent=t("copyFail");}
+});
+render();
+</script>
+</body>
+</html>
